@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="description" content="用可操作的 GPU 架构图、分块动画和调度实验，理解 HyTiS 如何改善 GEMM 尾波利用率和 L2 缓存局部性。">
+  <meta name="author" content="Juese1216 · HyTiS Lab">
+  <title>HyTiS Lab · GPU 矩阵乘法交互实验室</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script data-theme-init>
+    try {
+      if(localStorage.getItem('hytis.v1.dark')==='true')document.documentElement.dataset.theme='dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/scenes.css">
+  <link rel="stylesheet" href="src/lab.css">
+  <link rel="stylesheet" href="src/research.css">
+  <link rel="stylesheet" href="src/pages.css">
+  <script defer src="src/model.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/course.js"></script>
+  <script defer src="src/architecture.js"></script>
+  <script defer src="src/evidence.js"></script>
+  <script defer src="src/motion.js"></script>
+  <script defer src="src/mechanisms.js"></script>
+  <script defer src="src/sketches.js"></script>
+  <script defer src="src/charts.js"></script>
+  <script defer src="src/paper.js"></script>
+  <script defer src="src/guide.js"></script>
+  <script defer src="src/scenes.js"></script>
+  <script defer src="src/lab.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-action="skip">跳到内容</a>
+  <header id="header" class="top"></header>
+  <div id="shell">
+    <aside id="nav"></aside>
+    <div class="scrim" data-action="drawer" aria-hidden="true"></div>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <dialog id="dialog" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="announce" aria-live="polite" class="sr"></div>
+  <noscript>需要启用 JavaScript 才能播放分步动画和运行调度模拟。</noscript>
+</body>
+</html>

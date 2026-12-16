@@ -1,0 +1,5 @@
+HyTiS-Lab.html
+*.pdf
+*.zip
+__pycache__/
+.DS_Store

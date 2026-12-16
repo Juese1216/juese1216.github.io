@@ -1,0 +1,3 @@
+﻿gpu,mean_vs_cuBLAS,mean_vs_Inductor_Triton,mean_vs_SplitK,mean_vs_StreamK,offline_min_per_layout,mean_candidates,max_candidates
+H100,1.12,1.22,1.98,1.73,19,14,66
+A100,1.06,1.21,1.34,1.18,36,16,77

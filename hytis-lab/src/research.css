@@ -1,0 +1,121 @@
+/* Course plots and full-page study material. */
+.chart-block{display:flex;flex-direction:column;min-width:0;width:100%;gap:12px;margin:auto;justify-content:center}
+.chart-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chart-tools .read-plot{min-height:31px;min-width:101px;gap:6px;padding:5px 10px;border-radius:7px;font-size:.84rem;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);font-weight:600}
+.chart-tools .read-plot:hover,.plot-touring .read-plot{background:var(--blue-bg)}
+.chart-block.plot-touring :is(.readings,.chart-note,.experiment-id,.source-table .best,.ablation){animation:reading-focus .48s ease-out both}
+.chart-block.plot-touring .plot-svg>circle{transform-origin:center;transform-box:fill-box;animation:select-value .55s ease-out both}
+.chart-block.plot-touring .violin{transform-origin:center;transform-box:fill-box;animation:expand-x .38s ease-out backwards}
+@keyframes reading-focus{from{opacity:.55;transform:translateY(3px)}}
+@keyframes select-value{0%{transform:scale(.7)}45%{transform:scale(1.45)}100%{transform:scale(1)}}
+.plot-body{display:flex;flex-direction:column;gap:11px;min-width:0}
+.chart-block h3{font-size:clamp(1rem,1.28vw,1.3rem);line-height:1.4}
+.chart-scene{overflow:auto}
+.lesson-chart{padding:15px clamp(16px,2vw,34px) 17px;max-width:1010px;flex:none}
+.plot-svg{display:block;width:100%;height:auto;max-height:440px;overflow:visible;user-select:none}
+.plot-svg text{font-family:inherit;pointer-events:none}
+.plot-hit{fill:transparent;cursor:crosshair;outline:none}
+.plot-hit:hover,.plot-hit:focus-visible{fill:var(--blue);fill-opacity:.065}
+.cloud circle{cursor:crosshair}
+.cloud circle:hover{fill:var(--orange);r:6;fill-opacity:1}
+.chart-block:not(.adjusted) .trace-line:not([stroke-dasharray]){stroke-dasharray:1000;animation:draw-measure 1.05s ease-out both}
+@keyframes draw-measure{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.chart-block:not(.adjusted) .violin{transform-origin:center;transform-box:fill-box;animation:expand-x .46s ease-out calc(var(--index) * 65ms) backwards}
+.chart-block:not(.adjusted) .cloud{animation:fade-points .68s ease-out}
+@keyframes fade-points{from{opacity:.16}to{opacity:1}}
+.plot-legend{display:flex;align-items:center;justify-content:center;gap:6px 19px;flex-wrap:wrap;line-height:1.4}
+.plot-legend span{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:.84rem}
+.plot-legend i{height:10px;width:10px;border-radius:3px;background:var(--tone)}
+.readings{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.readings div{display:flex;flex-direction:column;gap:5px;justify-content:center;border-radius:9px;background:var(--soft);padding:11px 12px;min-width:0}
+.readings span{font-size:.79rem;color:var(--muted);line-height:1.3}
+.readings strong{font:650 clamp(1rem,1.25vw,1.4rem) var(--mono);letter-spacing:-.025em;white-space:nowrap}
+.chart-note{font-size:.88rem;color:var(--text);line-height:1.65}
+.plot-seek{display:flex;gap:10px;align-items:center;min-width:0}
+.plot-seek .icon-btn{border:1px solid var(--line);width:31px;height:31px}
+.plot-seek output{font:.85rem var(--mono);color:var(--muted);min-width:65px;text-align:right}
+.experiment-id{display:flex;align-items:center;justify-content:space-between;gap:4px 17px;flex-wrap:wrap;font-size:.9rem}
+.experiment-id span{color:var(--muted)}
+.scroll-table{overflow:auto;border:1px solid var(--line);border-radius:9px}
+.source-table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:.86rem;color:var(--text)}
+.source-table td,.source-table th{padding:8px 10px;line-height:1.4}
+.source-table tbody :is(th,td){border-top:1px solid var(--hair)}
+.source-table th{font-weight:540}
+.source-table thead{background:var(--soft);color:var(--muted)}
+.source-table th:first-child{text-align:left}
+.source-table td{font-family:var(--mono)}
+.source-table .best{background:var(--green-bg);color:var(--green);font-weight:700}
+.ablation{display:flex;flex-direction:column;gap:16px;margin:5px 0 12px}
+.ablation .segments{height:24px}
+.ablation .segments span{font:650 .83rem/24px var(--mono);color:#13223a;text-align:center}
+.ablation .segments span:nth-child(3){color:#fff;background:#3864dc}
+.ablation .row-txt{margin-bottom:5px}
+.ablation strong{color:var(--blue)}
+.plot-body>.segment{align-self:flex-start}
+@media(min-width:901px){
+ /* Anchor at the scroll origin. Auto margins on both edges would put the
+    heading above scrollTop=0 on short screens. Size to the actual stage. */
+ .stage:has(.chart-scene) .lesson-chart{position:absolute;inset:0 0 auto;height:max-content;min-height:100%;margin-block:0}
+ .chart-scene{container:plot / size}
+ .lesson-chart .plot-svg{max-height:clamp(170px,32vh,410px)}
+ .lesson-chart[data-chart=f5] .plot-svg{max-height:clamp(150px,25vh,310px)}
+}
+@media(min-width:901px) and (max-height:930px){
+ .lesson-chart,.lesson-chart .plot-body{gap:6px}
+ .lesson-chart{padding:8px 20px 11px}
+ .lesson-chart .plot-svg{max-height:28vh}
+ .lesson-chart .readings div{padding:8px 11px;gap:3px}
+ .lesson-chart .chart-note,.lesson-chart .source-table{font-size:.81rem}
+ .lesson-chart .ablation{gap:7px;margin:0}
+ .lesson-chart .source-table :is(td,th){padding:5px 8px}
+ .lesson-chart .data-source{font-size:.78rem}
+}
+@container plot (max-height:640px){
+ .lesson-chart[data-chart=f5] .plot-svg{max-height:clamp(125px,calc(100cqh - 324px),251px)}
+ .lesson-chart[data-chart=f5] .source-table :is(td,th){padding-block:4px}
+ .lesson-chart[data-chart=f5] .plot-body{gap:5px}
+}
+@container plot (max-height:520px){
+ .lesson-chart{gap:5px;padding-block:6px}
+ .lesson-chart:is([data-chart=f5],[data-chart=t3]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center}
+ .lesson-chart:is([data-chart=f5],[data-chart=t3]) .chart-tools{display:contents}
+ .lesson-chart:is([data-chart=f5],[data-chart=t3]) h3{display:none}
+ .lesson-chart:is([data-chart=f5],[data-chart=t3]) .data-source{grid-row:1;grid-column:1;justify-self:start}
+ .lesson-chart:is([data-chart=f5],[data-chart=t3]) .read-plot{grid-row:1;grid-column:2}
+ .lesson-chart :is(.plot-body,.plot-seek){grid-column:1/-1}
+ .lesson-chart[data-chart=f5] .plot-svg{max-height:clamp(110px,calc(100cqh - 297px),222px)}
+}
+@media(min-width:901px) and (max-height:905px){
+ .atlas-chart,.atlas-chart .plot-body{gap:8px}
+ .atlas-chart .plot-svg{max-height:clamp(183px,calc(100vh - 478px),365px)}
+ .atlas-chart[data-chart=f5] .plot-svg{max-height:clamp(180px,calc(100vh - 550px),325px)}
+ .atlas-chart .source-table :is(td,th){padding:5px 8px}
+ .atlas-chart .readings div{padding:8px 10px}
+ .atlas-chart .ablation{gap:8px;margin-block:3px}
+ .atlas-chart .chart-note{line-height:1.48}
+}
+@media(min-width:901px) and (max-height:765px){
+ .atlas-chart[data-chart=f5],.atlas-chart[data-chart=f5] .plot-body{gap:5px}
+ .atlas-chart[data-chart=f5] .source-table :is(td,th){font-size:.81rem;padding-block:4px}
+ .atlas-chart[data-chart=f5] .chart-note{font-size:.81rem}
+}
+@media(max-width:700px){
+ .chart-tools{gap:6px}
+ .chart-tools .read-plot{font-size:.78rem;min-width:82px;gap:3px;padding-inline:5px}
+ .chart-tools .view-title{font-size:.8rem}
+ .lesson-chart{padding:12px 12px 15px}
+ .readings{gap:5px}
+ .readings div{padding:8px 6px}
+ .readings strong{font-size:.87rem}
+ .readings span{font-size:.71rem}
+ .readings:has(>div:nth-child(4)){grid-template-columns:1fr 1fr;grid-auto-flow:row}
+ .chart-note{font-size:.84rem}
+ .plot-legend{gap:4px 9px}
+ .plot-legend span{font-size:.73rem}
+ .plot-legend i{height:8px;width:8px}
+ .source-table td,.source-table th{font-size:.78rem;padding:6px}
+ .plot-svg text{font-size:20px}
+ .plot-svg [font-size="15"]{font-size:18px}
+ .plot-seek{gap:4px}
+ .trace-foot{font-size:.77rem;margin-bottom:7px;gap:5px}
+}

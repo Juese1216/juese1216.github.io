@@ -1,0 +1,5 @@
+﻿panel,N,K,region,vs_cuBLAS,vs_Inductor_Triton
+a,1024,4096,prominent,1.1,1.19
+a,1024,4096,other,1.07,1.15
+b,2048,8192,prominent,1.16,1.09
+b,2048,8192,other,1.11,1.06
